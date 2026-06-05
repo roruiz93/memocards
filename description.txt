@@ -1,0 +1,96 @@
+================================================================================
+  MEMOTEST — Descripcion del proyecto
+================================================================================
+
+QUE ES
+------
+Memotest es un juego de memoria para dispositivos moviles (Android) desarrollado
+con Phaser 3 y empaquetado con Capacitor. El objetivo es encontrar todos los pares
+de cartas antes de que se acabe el tiempo.
+
+El juego esta disenado para pantallas de 390x844 px (movil portrait) y escala
+automaticamente a cualquier resolucion mediante Phaser Scale FIT.
+
+
+MODOS DE JUEGO
+--------------
+  Animales    — 21 cartas de animales representadas con emojis y nombre.
+  Espanolas   — 21 cartas del mazo espanol (oros, copas, espadas, bastos,
+                numeros del as al siete, figuras y comodines).
+
+Ambos modos comparten el mismo sistema de juego; solo cambian los graficos
+y nombres de las cartas.
+
+
+DIFICULTADES
+------------
+  Facil    — 8 pares  (16 cartas, grilla 4x4)  60 segundos
+  Medio    — 12 pares (24 cartas, grilla 4x6)  90 segundos
+  Dificil  — 21 pares (42 cartas, grilla 6x7)  150 segundos
+
+El tamano de las cartas se ajusta dinamicamente al espacio disponible segun
+la dificultad elegida.
+
+
+MECANICAS DE JUEGO
+------------------
+  - El jugador voltea de a dos cartas por turno.
+  - Si las cartas coinciden, quedan descubiertas y suman puntos.
+  - Si no coinciden, se voltean boca abajo despues de un instante.
+  - Al inicio de cada partida se muestra brevemente el frente de todas
+    las cartas durante 1.5 segundos (preview) para ayudar al jugador.
+  - El juego termina cuando se agotan el tiempo o se completan todos los pares.
+
+  Sistema de combo:
+    - Pares consecutivos correctos aumentan el multiplicador: x1 → x2 → x3 → x4
+    - Un error reinicia el multiplicador a x1.
+
+  Power-ups (se compran con monedas durante la partida):
+    - Revelar   — muestra todas las cartas 2 segundos (costo: 20 monedas)
+    - +Tiempo   — agrega 15 segundos al reloj (costo: 15 monedas)
+    - Eliminar  — elimina automaticamente un par al azar (costo: 25 monedas)
+
+
+ECONOMIA DE MONEDAS
+--------------------
+  - Se ganan monedas al completar partidas segun el puntaje obtenido.
+  - Las monedas persisten entre sesiones (localStorage).
+  - Los usuarios Premium reciben un bonus de score x1.2 y power-ups mas baratos.
+
+
+SISTEMA PREMIUM
+---------------
+  Suscripcion mensual de $1/mes a traves de Google Play Billing.
+  Beneficios:
+    - Sin publicidad
+    - +10 segundos por partida
+    - Power-ups con descuento
+    - Multiplicador de puntaje x1.2
+
+
+PUBLICIDAD (AdMob)
+------------------
+  - Banner    — aparece en el espacio libre debajo de la grilla de cartas.
+  - Interstitial — se muestra al terminar una partida (con frecuencia limitada).
+  - Rewarded  — el jugador puede ver un video para ganar monedas extra.
+  Los usuarios Premium no ven publicidad.
+
+
+PERSISTENCIA
+------------
+  Todo se guarda en localStorage del dispositivo:
+    - Monedas acumuladas
+    - Mejor puntaje por cada combinacion de dificultad + modo (6 records)
+    - Estado de suscripcion premium
+
+
+TECNOLOGIAS UTILIZADAS
+-----------------------
+  - Phaser 3.90.0          — motor de juego 2D (WebGL/Canvas)
+  - Vite 5                 — bundler y servidor de desarrollo
+  - Capacitor 5            — bridge web → nativo Android
+  - AdMob (Capacitor)      — monetizacion por publicidad
+  - Google Play Billing    — suscripciones in-app
+  - localStorage           — persistencia de datos del jugador
+
+================================================================================
