@@ -4,9 +4,9 @@
  */
 
 const IDS = {
-  banner:       'ca-app-pub-6295806554028984/6153288494',
-  interstitial: 'ca-app-pub-6295806554028984/9900961816',
-  rewarded:     'ca-app-pub-6295806554028984/4600533671',
+  banner:       import.meta.env.VITE_ADMOB_BANNER,
+  interstitial: import.meta.env.VITE_ADMOB_INTERSTITIAL,
+  rewarded:     import.meta.env.VITE_ADMOB_REWARDED,
 };
 
 export class AdMobManager {
