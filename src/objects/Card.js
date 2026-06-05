@@ -1,11 +1,12 @@
 export class Card {
   constructor(data) {
-    this.data_ref  = data;
-    this.isFlipped = false;
-    this.isMatched = false;
-    this._el       = null;
-    this._onClick  = null;
-    this._timers   = [];
+    this.data_ref       = data;
+    this.isFlipped      = false;
+    this.isMatched      = false;
+    this._el            = null;
+    this._onClick       = null;
+    this._timers        = [];
+    this._clickListener = null;
   }
 
   // Returns the DOM element for this card
@@ -26,9 +27,10 @@ export class Card {
     el.appendChild(back);
     this._el = el;
 
-    el.addEventListener('click', () => {
+    this._clickListener = () => {
       if (!this.isFlipped && !this.isMatched) this._onClick?.();
-    });
+    };
+    el.addEventListener('click', this._clickListener);
 
     return el;
   }
@@ -123,6 +125,9 @@ export class Card {
 
   destroy() {
     this._timers.forEach(clearTimeout);
+    this._el?.removeEventListener('click', this._clickListener);
     this._el?.remove();
+    this._el = null;
+    this._clickListener = null;
   }
 }

@@ -220,8 +220,9 @@ export class GameScene {
     add('g-back',  'click', () => this._confirmBack());
     add('g-pause', 'click', () => this._showPause());
     document.querySelectorAll('.pu-btn').forEach(btn => {
-      btn.addEventListener('click', () => this._usePowerUp(btn.dataset.pu));
-      this._listeners.push({ el: btn, ev: 'click', fn: () => this._usePowerUp(btn.dataset.pu) });
+      const fn = () => this._usePowerUp(btn.dataset.pu);
+      btn.addEventListener('click', fn);
+      this._listeners.push({ el: btn, ev: 'click', fn });
     });
   }
 
